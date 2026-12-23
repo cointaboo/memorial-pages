@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay in USDT — Remember</title>
+<meta name="description" content="Pay for your memorial page and plaque in USDT (TRC20, BEP20 or Solana).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b2622'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23fbf7f0' font-family='Georgia'%3ER%3C/text%3E%3C/svg%3E">
+<style>
+  :root{--ink:#2b2622;--sub:#6f6457;--paper:#fbf7f0;--card:#fffdf8;--line:#e6dbcb;--gold:#b08a4a;--deep:#241f1a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Songti SC","Noto Serif CJK SC",Georgia,"Times New Roman",serif;line-height:1.7}
+  .wrap{max-width:900px;margin:0 auto;padding:0 22px}
+  header{border-bottom:1px solid var(--line);background:rgba(251,247,240,.94)}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+  .brand{font-weight:700;letter-spacing:.08em;font-size:19px;text-decoration:none;color:var(--ink)}
+  .brand i{color:var(--gold);font-style:normal}
+  .nav a.small{font-size:14px;color:var(--sub);text-decoration:none;margin-left:20px}
+  h1{font-size:clamp(28px,5vw,42px);margin:52px 0 10px;font-weight:600}
+  .lead{color:var(--sub);max-width:640px;margin:0 0 26px}
+  .warn{background:#fff4e2;border:1px solid #e8c894;border-radius:12px;padding:14px 18px;
+    font-size:14px;color:#6b4c16;margin:0 0 28px}
+  .net{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;
+    display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;margin:0 0 16px}
+  @media(max-width:560px){.net{grid-template-columns:1fr}}
+  .net img{width:150px;height:150px;display:block;background:#fff;border-radius:8px;border:1px solid var(--line)}
+  .net h2{margin:0 0 4px;font-size:20px}
+  .net .sub{color:var(--sub);font-size:13.5px;margin:0 0 10px}
+  code{display:block;word-break:break-all;background:#f3ece0;border:1px solid var(--line);
+    border-radius:8px;padding:10px 12px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+  .copy{margin-top:10px;border:1px solid var(--deep);background:var(--deep);color:#fff;
+    border-radius:999px;padding:8px 18px;font-size:14px;cursor:pointer;font-family:inherit}
+  .copy.done{background:var(--gold);border-color:var(--gold)}
+  .steps{margin:28px 0 0;padding:0 0 0 20px;color:var(--sub);font-size:15px}
+  .steps li{margin:8px 0}
+  .back{display:inline-block;margin:34px 0 50px;color:var(--gold);text-decoration:none;font-size:15px}
+  footer{padding:20px 0 46px;text-align:center;color:#9c8f7c;font-size:12.5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">Remember<i>.</i></a>
+    <span>
+      <a class="small" href="/">Home</a>
+      <a class="small" href="/#pricing">Pricing</a>
+    </span>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>Pay in USDT</h1>
+  <p class="lead">We accept USDT on three networks. Send the amount for your plan and email us the transaction ID — we confirm and start right away.</p>
+
+  <div class="warn"><b>Important:</b> send <b>USDT only</b>, and use the <b>same network</b> shown below. A transfer on the wrong network cannot be recovered.</div>
+
+  <div class="net">
+    <img src="img/qr-trc20.png" alt="TRC20 QR code">
+    <div>
+      <h2>TRC20 — Tron</h2>
+      <p class="sub">Lowest fees (~$1). Fastest to confirm.</p>
+      <code id="a-trc20">TEy7MBKZpYuwJdmuLNU3grA8pPoS7iyWtW</code>
+      <button class="copy" data-copy="a-trc20">Copy address</button>
+    </div>
+  </div>
+
+  <div class="net">
+    <img src="img/qr-bep20.png" alt="BEP20 QR code">
+    <div>
+      <h2>BEP20 — BNB Smart Chain</h2>
+      <p class="sub">Cheap fees, widely supported.</p>
+      <code id="a-bep20">0xC5832d93a224B969aF2eA358A94551D1acA573C9</code>
+      <button class="copy" data-copy="a-bep20">Copy address</button>
+    </div>
+  </div>
+
+  <div class="net">
+    <img src="img/qr-sol.png" alt="Solana QR code">
+    <div>
+      <h2>Solana — SPL</h2>
+      <p class="sub">Fast, near-zero fees.</p>
+      <code id="a-sol">7z2RJsKSbgNFiVTmJ6Xo3pTkzdyP7ReUmiV59T7LjGTN</code>
+      <button class="copy" data-copy="a-sol">Copy address</button>
+    </div>
+  </div>
+
+  <ol class="steps">
+    <li><b>Digital keepsake — $29</b> or <b>Keepsake + plaque — $108</b> in USDT.</li>
+    <li>Send the exact amount to one of the addresses above.</li>
+    <li>Email the transaction ID (and the name of the person the page is for) to <a href="mailto:hello@toolindex.wwxx.uk?subject=USDT%20payment">hello@toolindex.wwxx.uk</a>.</li>
+    <li>We confirm on-chain (usually within an hour) and begin.</li>
+  </ol>
+
+  <a class="back" href="/">← Back to home</a>
+</div>
+
+<footer>© 2026 Remember. Made with care.</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t=document.getElementById(b.dataset.copy).innerText;
+    function ok(){ b.textContent='Copied ✓'; b.classList.add('done');
+      setTimeout(function(){ b.textContent='Copy address'; b.classList.remove('done'); }, 1600); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(ok).catch(function(){ fallback(t); ok(); });
+    } else { fallback(t); ok(); }
+  });
+});
+function fallback(t){
+  var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta);
+  ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
