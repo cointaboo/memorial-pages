@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://remember.cc.cd/sitemap.xml
