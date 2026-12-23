@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start an order — Remember</title>
+<meta name="description" content="Send us your loved one's name, years, a few memories and photos. We build the page within 48 hours.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b2622'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23fbf7f0' font-family='Georgia'%3ER%3C/text%3E%3C/svg%3E">
+<style>
+  :root{--ink:#2b2622;--sub:#6f6457;--paper:#fbf7f0;--card:#fffdf8;--line:#e6dbcb;--gold:#b08a4a;--deep:#241f1a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Songti SC","Noto Serif CJK SC",Georgia,"Times New Roman",serif;line-height:1.7}
+  .wrap{max-width:720px;margin:0 auto;padding:0 22px}
+  header{border-bottom:1px solid var(--line)}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+  .brand{font-weight:700;letter-spacing:.08em;font-size:19px;text-decoration:none;color:var(--ink)}
+  .brand i{color:var(--gold);font-style:normal}
+  .nav a.small{font-size:14px;color:var(--sub);text-decoration:none;margin-left:20px}
+  h1{font-size:clamp(28px,5vw,40px);margin:44px 0 8px;font-weight:600}
+  p.lead{color:var(--sub);margin:0 0 26px}
+  label{display:block;font-size:14px;font-weight:600;margin:18px 0 6px}
+  label span{color:var(--sub);font-weight:400}
+  input[type=text],input[type=email],textarea,select{width:100%;padding:11px 13px;border:1px solid var(--line);
+    border-radius:10px;background:#fffdf8;font:inherit;font-size:15px;color:var(--ink)}
+  textarea{min-height:84px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+  @media(max-width:560px){.plans{grid-template-columns:1fr}}
+  .plan{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);cursor:pointer;display:block}
+  .plan input{margin-right:8px}
+  .plan b{font-size:16px}
+  .plan em{display:block;font-style:normal;color:var(--sub);font-size:13px;margin-top:2px}
+  .plan.sel{border-color:var(--gold);box-shadow:0 6px 18px rgba(160,120,50,.12)}
+  .tlrow{display:grid;grid-template-columns:90px 1fr auto;gap:8px;margin-bottom:8px}
+  .tlrow button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:0 10px;cursor:pointer;color:var(--sub)}
+  .addbtn{margin-top:4px;border:1px dashed var(--line);background:transparent;color:var(--sub);
+    border-radius:8px;padding:8px 12px;cursor:pointer;font-family:inherit;font-size:13px}
+  input[type=file]{width:100%;padding:10px;border:1px dashed var(--line);border-radius:10px;background:#fffdf8;font-family:inherit}
+  .hint{font-size:12.5px;color:var(--sub);margin:6px 0 0}
+  button.submit{margin:28px 0 0;width:100%;padding:14px;border:0;border-radius:999px;background:var(--deep);
+    color:#fff;font:inherit;font-size:16px;cursor:pointer}
+  button.submit:disabled{opacity:.5;cursor:wait}
+  #result{display:none;margin:26px 0 0;padding:20px;border-radius:14px;background:#eef6ec;border:1px solid #b9d8b0;font-size:15px}
+  #result.err{background:#fdeeea;border-color:#e2b1a6}
+  #result b{display:block;font-size:18px;margin-bottom:6px}
+  footer{padding:34px 0 44px;text-align:center;color:#9c8f7c;font-size:12.5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">Remember<i>.</i></a>
+    <span>
+      <a class="small" href="/">Home</a>
+      <a class="small" href="/pay.html">Pay in USDT</a>
+    </span>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>Start an order</h1>
+  <p class="lead">Tell us about the person you want to remember. We will build the page and email you a preview within 48 hours — you only pay once you are happy with it.</p>
+
+  <form id="orderForm" enctype="multipart/form-data" novalidate>
+    <label>Plan</label>
+    <div class="plans">
+      <label class="plan sel">
+        <input type="radio" name="plan" value="108" checked>
+        <b>Keepsake + plaque — $108</b>
+        <em>Page + 4×2 in engraved stainless QR plaque, shipped</em>
+      </label>
+      <label class="plan">
+        <input type="radio" name="plan" value="29">
+        <b>Digital keepsake — $29</b>
+        <em>Page + QR code image for your own printing</em>
+      </label>
+    </div>
+
+    <label for="name">Their full name <span>*</span></label>
+    <input type="text" id="name" name="name" required maxlength="80" placeholder="Lin Xiuying">
+
+    <div class="row">
+      <div>
+        <label for="years">Years</label>
+        <input type="text" id="years" name="years" maxlength="40" placeholder="1938 — 2025">
+      </div>
+      <div>
+        <label for="sender">Your name</label>
+        <input type="text" id="sender" name="sender" maxlength="80" placeholder="Your name">
+      </div>
+    </div>
+
+    <label for="email">Your email <span>*</span></label>
+    <input type="email" id="email" name="email" required placeholder="you@example.com">
+
+    <label for="epitaph">A line about them</label>
+    <input type="text" id="epitaph" name="epitaph" maxlength="200" placeholder="A life of quiet kindness, given to her family.">
+
+    <label for="quote">Something they used to say <span>(optional)</span></label>
+    <textarea id="quote" name="quote" maxlength="400" placeholder="A line or two, a proverb, a phrase you still hear."></textarea>
+
+    <label>Their life — a few moments <span>(year + one sentence each)</span></label>
+    <div id="timeline">
+      <div class="tlrow"><input type="text" class="ty" placeholder="1938" maxlength="12"><input type="text" class="tt" placeholder="Born in Jiaxing, the third of five children" maxlength="200"><button type="button" class="del">×</button></div>
+      <div class="tlrow"><input type="text" class="ty" placeholder="1962" maxlength="12"><input type="text" class="tt" placeholder="Married, and built a small home" maxlength="200"><button type="button" class="del">×</button></div>
+      <div class="tlrow"><input type="text" class="ty" placeholder="2025" maxlength="12"><input type="text" class="tt" placeholder="Passed away peacefully, aged 87" maxlength="200"><button type="button" class="del">×</button></div>
+    </div>
+    <button type="button" class="addbtn" id="addRow">+ add another moment</button>
+
+    <label for="photos">Photos <span>(3–8 is ideal; old, blurry, black &amp; white is fine)</span></label>
+    <input type="file" id="photos" name="photos" accept="image/*" multiple>
+    <p class="hint">Up to 12 photos, 12 MB each. They are used only to build the page.</p>
+
+    <label for="message">Anything else</label>
+    <textarea id="message" name="message" maxlength="1000" placeholder="A favourite song, a voice note you want to send, the cemetery or deadline…"></textarea>
+
+    <p class="hint">The page is unlisted — reachable only through the QR code or a link you share, never indexed by search engines.</p>
+
+    <button class="submit" type="submit" id="submitBtn">Send their story</button>
+  </form>
+
+  <div id="result"></div>
+
+  <footer>© 2026 Remember. Made with care.</footer>
+</div>
+
+<script>
+(function(){
+  var API = 'https://aitoolindex.us.ci/mem-order/order.php';
+  var form = document.getElementById('orderForm');
+  var result = document.getElementById('result');
+  var btn = document.getElementById('submitBtn');
+
+  document.querySelectorAll('.plan').forEach(function(p){
+    p.addEventListener('click', function(){
+      document.querySelectorAll('.plan').forEach(function(x){x.classList.remove('sel');});
+      p.classList.add('sel');
+    });
+  });
+
+  var tl = document.getElementById('timeline');
+  document.getElementById('addRow').addEventListener('click', function(){
+    var d = document.createElement('div');
+    d.className = 'tlrow';
+    d.innerHTML = '<input type="text" class="ty" maxlength="12" placeholder="Year"><input type="text" class="tt" maxlength="200" placeholder="A moment"><button type="button" class="del">×</button>';
+    tl.appendChild(d);
+  });
+  tl.addEventListener('click', function(e){
+    if(e.target.classList.contains('del') && tl.querySelectorAll('.tlrow').length > 1){
+      e.target.closest('.tlrow').remove();
+    }
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    result.style.display = 'none';
+    var name = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+    if(!name){ showErr('Please tell us their name.'); return; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ showErr('Please enter a valid email address.'); return; }
+
+    var timeline = [];
+    tl.querySelectorAll('.tlrow').forEach(function(r){
+      var y = r.querySelector('.ty').value.trim();
+      var t = r.querySelector('.tt').value.trim();
+      if(y || t) timeline.push([y, t]);
+    });
+
+    var fd = new FormData();
+    fd.append('plan', document.querySelector('input[name=plan]:checked').value);
+    fd.append('name', name);
+    fd.append('years', document.getElementById('years').value.trim());
+    fd.append('epitaph', document.getElementById('epitaph').value.trim());
+    fd.append('quote', document.getElementById('quote').value.trim());
+    fd.append('sender', document.getElementById('sender').value.trim());
+    fd.append('email', email);
+    fd.append('message', document.getElementById('message').value.trim());
+    fd.append('timeline', JSON.stringify(timeline));
+    var files = document.getElementById('photos').files;
+    for(var i=0;i<Math.min(files.length,12);i++){ fd.append('photos[]', files[i]); }
+
+    btn.disabled = true; btn.textContent = 'Sending…';
+    fetch(API, {method:'POST', body: fd})
+      .then(function(r){ return r.json().then(function(j){ return {status:r.status, body:j}; }); })
+      .then(function(res){
+        if(res.body && res.body.ok){
+          result.className = '';
+          result.innerHTML = '<b>Thank you — we have it.</b>Your order number is <b style="display:inline">'+res.body.id+'</b>.<br>'
+            + 'We will email a preview to ' + email.replace(/</g,'&lt;') + ' within 48 hours. After you approve it, you can pay in USDT — '
+            + '<a href="/pay.html">see payment details</a>.';
+          result.style.display = 'block';
+          form.reset();
+          result.scrollIntoView({behavior:'smooth', block:'center'});
+        } else {
+          showErr((res.body && res.body.error) ? res.body.error : 'Something went wrong — please try again.');
+        }
+      })
+      .catch(function(){ showErr('Could not send — please check your connection and try again.'); })
+      .finally(function(){ btn.disabled = false; btn.textContent = 'Send their story'; });
+  });
+
+  function showErr(msg){
+    result.className = 'err';
+    result.innerHTML = '<b>Please check</b>' + msg;
+    result.style.display = 'block';
+    result.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+})();
+</script>
+</body>
+</html>
